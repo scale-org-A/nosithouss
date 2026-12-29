@@ -1,0 +1,13 @@
+version: '3'
+
+services:
+  nosithouss-etl:
+    image: openjdk:21
+    container_name: nosithouss-etl
+    command: [ "java", "-jar", "/app/nosithouss.jar", "-limit=200" ]
+    environment:
+      - SPRING_PROFILES_ACTIVE=etl
+    volumes:
+      - ./data-nosithouss:/app
+    env_file:
+      - .env
